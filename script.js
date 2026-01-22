@@ -1,0 +1,65 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Clock Logic
+    function updateClock() {
+        const now = new Date();
+
+        // Format Time: H:M:S
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const timeString = `${hours}:${minutes}:${seconds}`;
+
+        // Format Date: Day, DD Month YYYY
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateString = now.toLocaleDateString('en-US', options);
+
+        const timeElement = document.getElementById('clock-time');
+        const dateElement = document.getElementById('clock-date');
+
+        if (timeElement) timeElement.textContent = timeString;
+        if (dateElement) dateElement.textContent = dateString;
+    }
+
+    // Initialize clock
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Smooth entrance for cards
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100 * (index + 1));
+    });
+
+    // Card click animation and redirect
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', function (e) {
+            e.preventDefault();
+            const url = this.getAttribute('href');
+
+            this.style.transition = 'all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            this.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                window.location.href = url;
+                // Reset for history back
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            }, 200);
+        });
+    });
+});
+
+// History back reset
+window.addEventListener('pageshow', (event) => {
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.transform = '';
+        card.style.opacity = '1';
+    });
+});

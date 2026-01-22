@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+    <div class="clock-container" id="clock-container">
+        <div class="clock-date" id="clock-date"></div>
+        <div class="clock-time" id="clock-time"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Smart Home Control</h1>
+            <p>Manage and monitor your infrastructure seamlessly.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <a href="https://esp.fadill4h.my.id/" class="card" id="card-monitoring-suhu">
+                <div class="card-icon"><i class="fas fa-temperature-half"></i></div>
+                <div class="card-content">
+                    <h3>Monitoring Suhu & Kelembapan</h3>
+                    <p>ESP Monitoring System</p>
+                </div>
+                <div class="card-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <a href="https://mikrotik12.fadill4h.my.id/" class="card" id="card-mikrotik">
+                <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                <div class="card-content">
+                    <h3>Mikrotik</h3>
+                    <p>Cloud Management</p>
+                </div>
+                <div class="card-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <a href="https://router1.fadill4h.my.id/" class="card" id="card-router">
+                <div class="card-icon"><i class="fas fa-wifi"></i></div>
+                <div class="card-content">
+                    <h3>Router</h3>
+                    <p>Primary Gateway</p>
+                </div>
+                <div class="card-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
