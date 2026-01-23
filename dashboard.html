@@ -25,6 +25,59 @@
             <p>Manage and monitor your infrastructure seamlessly.</p>
         </header>
 
+        <div class="system-monitor">
+            <h2 class="section-title">System Monitor</h2>
+            <div class="system-monitor-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">CPU Usage</div>
+                        <div class="stat-value" id="cpu-usage">--</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-memory"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">RAM Usage</div>
+                        <div class="stat-value" id="ram-usage">--</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-display"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">GPU Usage</div>
+                        <div class="stat-value" id="gpu-usage">--</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-temperature-high"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">CPU Temp</div>
+                        <div class="stat-value" id="cpu-temp">--</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-temperature-high"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">GPU Temp</div>
+                        <div class="stat-value" id="gpu-temp">--</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-label">Uptime</div>
+                        <div class="stat-value" id="uptime">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="dashboard-grid">
             <a href="https://esp.fadill4h.my.id/" class="card" id="card-monitoring-suhu">
                 <div class="card-icon"><i class="fas fa-temperature-half"></i></div>

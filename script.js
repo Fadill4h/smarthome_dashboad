@@ -54,6 +54,52 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 200);
         });
     });
+
+    // Fetch and update system stats
+    function fetchSystemStats() {
+        fetch('system_stats.php')
+            .then(response => response.json())
+            .then(data => {
+                // CPU Usage
+                const cpuElement = document.getElementById('cpu-usage');
+                if (cpuElement) cpuElement.textContent = `${data.cpu_usage}%`;
+
+                // RAM Usage
+                const ramElement = document.getElementById('ram-usage');
+                if (ramElement) {
+                    ramElement.textContent = `${data.ram_usage}% (${data.ram_used_gb}/${data.ram_total_gb} GB)`;
+                }
+
+                // GPU Usage
+                const gpuElement = document.getElementById('gpu-usage');
+                if (gpuElement) {
+                    gpuElement.textContent = data.gpu_usage !== null ? `${data.gpu_usage}%` : 'N/A';
+                }
+
+                // CPU Temp
+                const cpuTempElement = document.getElementById('cpu-temp');
+                if (cpuTempElement) {
+                    cpuTempElement.textContent = data.cpu_temp !== null ? `${data.cpu_temp}°C` : 'N/A';
+                }
+
+                // GPU Temp
+                const gpuTempElement = document.getElementById('gpu-temp');
+                if (gpuTempElement) {
+                    gpuTempElement.textContent = data.gpu_temp !== null ? `${data.gpu_temp}°C` : 'N/A';
+                }
+
+                // Uptime
+                const uptimeElement = document.getElementById('uptime');
+                if (uptimeElement) uptimeElement.textContent = data.uptime;
+            })
+            .catch(error => {
+                console.error('Error fetching system stats:', error);
+            });
+    }
+
+    // Initialize and set interval for stats polling
+    fetchSystemStats();
+    setInterval(fetchSystemStats, 3000); // Update every 3 seconds
 });
 
 // History back reset
